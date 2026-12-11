@@ -1,5 +1,11 @@
 # PVST 当前状态
 
+## 正常区域关系学习目标
+
+状态 **实现/预检完成，正式训练未启动**。采用已有 EARLY_POOL 定位通路和训练期真实前缀区域对监督。见[设计核对](c_normal_relation_objective_design_v1.md)和[实测交付](c_normal_relation_handoff_v1.md)。
+
+## 历史实验状态
+
 2026-11-03；分支 `pvst-point-voxel-v03`；v0.3起点 `29205c78c85ad5a3e23237b7cf8aae4690fbbc70`。
 状态RESOURCE_BLOCKED（v0.3三个候选尺度均超训练预算；未运行GPU探针，模型0/2、轮次0；见[结果](results_v03.md)）
 
