@@ -1,8 +1,12 @@
 # PVST 当前状态
 
+## 时空取证兼容性 C
+
+状态 **已实现/预检完成，正式未启动**。冻结强视觉及 Noiseprint++，匹配 LOCAL／COMPAT_C。见[交付报告](forensic_compatibility_v1.md)。
+
 ## 正常区域关系学习目标
 
-状态 **实现/预检完成，正式训练未启动**。采用已有 EARLY_POOL 定位通路和训练期真实前缀区域对监督。见[设计核对](c_normal_relation_objective_design_v1.md)和[实测交付](c_normal_relation_handoff_v1.md)。
+状态 **正式训练完成**。两组 AP 0.74624／0.74677，关系监控未超过关系不变基线。采用已有 EARLY_POOL 定位通路和训练期真实前缀区域对监督。见[设计核对](c_normal_relation_objective_design_v1.md)和[实测交付](c_normal_relation_handoff_v1.md)。
 
 ## 历史实验状态
 
