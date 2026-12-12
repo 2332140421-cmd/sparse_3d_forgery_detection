@@ -1,8 +1,12 @@
 # PVST 当前状态
 
+## PVST Forensic Compatibility V2
+
+状态 **已实现/预检完成，正式未启动**。以成熟同帧 A 为冻结强基线，两种零初值增量对照。见[V2 交付报告](forensic_compatibility_v2.md)及[前轮专项核查](forensic_compatibility_alignment_v1.md)。
+
 ## 时空取证兼容性 C
 
-状态 **已实现/预检完成，正式未启动**。冻结强视觉及 Noiseprint++，匹配 LOCAL／COMPAT_C。见[交付报告](forensic_compatibility_v1.md)。
+状态 **正式训练完成**。两种子平均 LOCAL／COMPAT_C AP 0.30553／0.28808。见[交付报告](forensic_compatibility_v1.md)。
 
 ## 正常区域关系学习目标
 
