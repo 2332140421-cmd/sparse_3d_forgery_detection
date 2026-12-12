@@ -1,8 +1,12 @@
 # PVST 当前状态
 
+## PVST V2 扩展开发评价
+
+状态 **正式扩展评价完成**。8 个新增来源、852 帧，冻结 V2 相对 LOCAL 的 AP／匹配召回差为 +0.00590／+0.47 pp。两项探索性区间均跨零。见[扩展评价说明](forensic_compatibility_v2_expanded_eval_v1.md)。
+
 ## PVST Forensic Compatibility V2
 
-状态 **已实现/预检完成，正式未启动**。以成熟同帧 A 为冻结强基线，两种零初值增量对照。见[V2 交付报告](forensic_compatibility_v2.md)及[前轮专项核查](forensic_compatibility_alignment_v1.md)。
+状态 **正式训练完成**。以成熟同帧 A 为冻结强基线，两种零初值增量对照。见[V2 交付报告](forensic_compatibility_v2.md)及[前轮专项核查](forensic_compatibility_alignment_v1.md)。
 
 ## 时空取证兼容性 C
 
