@@ -1,5 +1,9 @@
 # PVST 当前状态
 
+## PVST V2 时空固定权重消融核查
+
+状态 **源码核查完成，消融未执行**。V2 两类评分共用全片候选与状态，严格同帧条件会同时改变参考范围及归一化。见[核查与最小规格](forensic_compatibility_v2_st_ablation_v1.md)。
+
 ## PVST V2 机制专项核查
 
 状态 **CPU 分析完成**。纯块探针得到局部概率之外的增量。同权重读出在合并范围宏召回增加 5.16 pp、FPR 增加 0.076 pp。见[机制报告](forensic_compatibility_v2_mechanism_v1.md)。
