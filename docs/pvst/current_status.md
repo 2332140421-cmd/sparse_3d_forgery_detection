@@ -1,5 +1,9 @@
 # PVST 当前状态
 
+## PVST V2 机制专项核查
+
+状态 **CPU 分析完成**。纯块探针得到局部概率之外的增量。同权重读出在合并范围宏召回增加 5.16 pp、FPR 增加 0.076 pp。见[机制报告](forensic_compatibility_v2_mechanism_v1.md)。
+
 ## PVST V2 扩展开发评价
 
 状态 **正式扩展评价完成**。8 个新增来源、852 帧，冻结 V2 相对 LOCAL 的 AP／匹配召回差为 +0.00590／+0.47 pp。两项探索性区间均跨零。见[扩展评价说明](forensic_compatibility_v2_expanded_eval_v1.md)。
