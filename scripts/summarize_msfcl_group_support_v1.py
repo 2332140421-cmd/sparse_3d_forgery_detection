@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 def read(path):
- rows=list(csv.DictReader(open(path)))
+ with open(path) as stream:rows=list(csv.DictReader(stream))
  for r in rows:
   for k,v in r.items():
    if v in ['True','False']:r[k]=v=='True'
