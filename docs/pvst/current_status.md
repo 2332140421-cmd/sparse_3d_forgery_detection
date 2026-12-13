@@ -1,5 +1,9 @@
 # PVST 当前状态
 
+## MSFCL 同帧／全视频匹配训练
+
+状态 **实现和真实短预检完成，正式训练未启动**。只新增 FRAME_MSFCL 两种子，复用 LOCAL 和 VIDEO。见[交付报告](msfcl_frame_vs_video_v1.md)。
+
 ## PVST V2 时空固定权重消融核查
 
 状态 **源码核查完成，消融未执行**。V2 两类评分共用全片候选与状态，严格同帧条件会同时改变参考范围及归一化。见[核查与最小规格](forensic_compatibility_v2_st_ablation_v1.md)。
