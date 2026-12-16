@@ -39,11 +39,11 @@ def plan():
  else:save(O/'protocol.json',identity)
  return items,p
 
-def takeout(items,p,smoke=False):
+def takeout(items,p,smoke=False,seeds=(17,29)):
  import torch
  from unittest.mock import patch
  from research_tools.xyz_pilot import compatibility_v2_run as v2,expanded_v2 as ex
- for seed in [17,29]:
+ for seed in seeds:
   model=load_model(seed);assert not model.training and not any(a.requires_grad for a in model.parameters())
   for item in items:
    r=item['row'];dest=O/'predictions'/str(seed)/(r['clip']+'.npz');dest.parent.mkdir(exist_ok=True,parents=True)
@@ -55,9 +55,20 @@ def takeout(items,p,smoke=False):
    if expanded:pp['cache_routes']={f"{r['id']}/{i}":str(fr/'features'/r['id']/f'{i:05}.pt') for i,_ in r['frames']}
    assert all((sr/'a_states_deterministic'/r['id']/f'{i:05}.pt').exists() for i,_ in r['frames'])
    with patch.object(v2,'OUT',sr),patch.object(v2.v1,'OUT',fr),patch.object(v2.core,'atomic_torch',side_effect=RuntimeError('Read-only caches')),torch.inference_mode():
-    inp,detail,prep=v2.prepare(model,pp,r);B,N,ids,refs,sel=inp
+    original_detail=v2.old.detail
+    def cpu_detail(*a,**kw):
+     return tuple(t.cpu() for t in original_detail(*a,**kw))
+    with patch.object(v2.old,'detail',side_effect=cpu_detail):
+     inp,detail,prep=v2.prepare(model,pp,r)
+    B,N,ids,refs,sel=inp
+    log("prepared CPU details",seed,r["clip"],len(detail),prep)
     def decode(state):
-     return torch.stack([v2.old.decode(model.base,model.base.pixel,f,s) for f,s in zip(detail,state)]).cpu().numpy()
+     out=[]
+     for f,s in zip(detail,state):
+      device_detail=tuple(t.to('cuda') for t in f)
+      out.append(v2.old.decode(model.base,model.base.pixel,device_detail,s).cpu())
+      del device_detail
+     return torch.stack(out).numpy()
     def run(n,off=False):
      with v2.old.autocast():
       if off:
@@ -82,6 +93,7 @@ def takeout(items,p,smoke=False):
         stage.append(dict(condition=label,round=round_idx+1,channel=channel,mean_abs=float(d.mean()),max_abs=float(d.max()),note='first target frame, all 558 queries and all 8T fixed references; self edges included identically'))
       stage.append(dict(condition=label,relation_relative_l2=float((i['relation_delta']-RN).norm()/RN.norm().clamp_min(1e-12)),logit_abs=float(abs(z-NN).mean())))
      for s in [101,202,303]:
+      log("condition",seed,r["clip"],"S",s)
       perm,groups=permutation(r['clip'],s);NSinput=N[:,perm]
       assert torch.equal(NSinput.sort(1).values,N.sort(1).values)
       LS,ii,SS,locS=run(NSinput);RS=ii['relation_delta']
@@ -92,6 +104,7 @@ def takeout(items,p,smoke=False):
      meanN=N.clone()
      for g in permutation(r['clip'],101)[1]:meanN[:,g]=N[:,g].mean(1,keepdim=True)
      for condition,n,off in [('M',meanN,False),('O',N,True)]:
+      log('condition',seed,r['clip'],condition)
       _,ii,z,l=run(n,off);records[condition]=z;records['local_'+condition]=l;compare(condition,ii,z)
     assert np.isfinite(NN).all()
     with dest.with_suffix('.tmp').open('wb') as f:np.savez(f,**records,gt=gt,frame=[i for i,_ in v2.targets(r)],context_frames=ids.cpu().numpy())

@@ -51,3 +51,9 @@ bash /media/njupt/8FCD3869E2FAB06F/chenyh/data/sparse_3d_forgery_detection/deriv
 ```
 
 不带参数也执行正式流程并复用已完成包。按片段/种子恢复，已完成的短测预测兼容正式流程可复用。日志管道记录真实Python退出码，计分失败再次启动只复用取数，不重做模型计算。正式未启动。
+
+## 长片显存修复
+
+正式恢复日志20261216T212735_1055864_--resume在prepare像素细节时OOM，进程PyTorch allocated18.46GiB。原因是各计分帧的高维detail同时留GPU，22帧短测未覆盖。诊断入口现在在prepare的detail钩子中立即转CPU，decode逐帧转GPU并将logit移回CPU。完整关系上下文、权重、精度、像素及条件不变，正式模型文件未改。
+
+最长计分病例panda_3完整140帧，种子17全部条件与交叉读出通过。69.54秒，allocated/reserved7.39/8.20GiB；正常最终与内部局部对存档最大差0，阈值翻转0，自交换0，重复0。验证输出在memory_regression/predictions/17/panda_3.*。CPU置换测试通过。原--resume命令继续复用完整预测包，失败病例无完成标记会重做。GPU降低以CPU暂存与传输为代价，建议CPU可用内存20GiB以上。本次没有重启正式全量诊断。
