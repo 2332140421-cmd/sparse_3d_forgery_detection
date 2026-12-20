@@ -369,3 +369,7 @@ results, or inconsistency between the paper and implementation.
 ## LFE full-frame protocol
 
 ADR-0078 authorizes only archived W17/W29 full-legal-frame training, shared no-replacement mixed-source batches of eight, exactly five epochs, original model/loss/AdamW/FP32 and deterministic encoder execution. Keep the tail, original readout initialization and 735-update frozen-fusion budget; audited A_ONLY may be reused. Preserve all previous runs, protected data and unrelated worktree edits. Codex only preflights; the user starts formal training.
+
+## DiffuEraser full-frame visual budget
+
+ADR-0079 authorizes only BASE_A_FULL, original XYDepth/frozen R0, paired17/29 initial rules and exact archived LFE full-frame batches. Preserve19394 frames/epoch, tail2, five epochs12125 updates96970 presentations, original BF16/loss/optimizer. Read-only LFE epoch5 and historical results; no protected-test access or automatic long training. Codex preflights; user launches the terminal script.

@@ -192,3 +192,7 @@ worker退出0、约1041.73秒；完整小型汇总见[JSON](set_to_set_fit_check
 ## ANAKIN来源隔离RGB分片对照
 
 COMPLETE；见[报告](rgb_partition_anakin_dev_v1.md)。
+
+## 2026-12-21 DiffuEraser同监督全帧项目视觉基线
+
+**已实现/预检通过，正式训练未启动**。BASE_A_FULL沿用历史A_XY_VISUAL而非官方Spatial/仅A分数读出；配平LFE全部19394帧、五轮12125步/初值，17/29；LFE不重训。最终4次可丢弃GPU更新通过，累计含调试12次；CPU4测试通过，缓存22502帧缺口0。两种子普通批1.67–1.81秒、训练峰值allocated1.63GiB，预计正式12–14小时。用户启动/恢复命令及边界见[交付文档](diffueraser_visual_fullframe_v1.md)、ADR-0079。
