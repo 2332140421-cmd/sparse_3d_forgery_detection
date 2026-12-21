@@ -196,3 +196,7 @@ COMPLETE；见[报告](rgb_partition_anakin_dev_v1.md)。
 ## 2026-12-21 DiffuEraser同监督全帧项目视觉基线
 
 **已实现/预检通过，正式训练未启动**。BASE_A_FULL沿用历史A_XY_VISUAL而非官方Spatial/仅A分数读出；配平LFE全部19394帧、五轮12125步/初值，17/29；LFE不重训。最终4次可丢弃GPU更新通过，累计含调试12次；CPU4测试通过，缓存22502帧缺口0。两种子普通批1.67–1.81秒、训练峰值allocated1.63GiB，预计正式12–14小时。用户启动/恢复命令及边界见[交付文档](diffueraser_visual_fullframe_v1.md)、ADR-0079。
+
+## 2026-12-21 LFE全帧核心模块消融
+
+**实现与预检完成，正式未启动**。FULL实际训练f147f2a，两初值初始前向/一步参数/末轮样本回放误差0，1324帧指标复算0。区域NO_READ/NO_AUX/DENSE_ONLY及FREE_STEM/SINGLE_SCALE/NO_WINDOW共六条件的双初值GPU普通/尾批、恢复与两批CPU报告均通过，七项CPU测试通过。FREE修正为GPU有效核初值，误差0；累计56次可丢弃更新，正式0。默认region，backbone独立；每批六条轨迹，每条12125更新。建议region16–19小时、backbone15.5–18.5小时。详见[交付与命令](lfe_component_ablation_v1.md)、ADR-0080。
