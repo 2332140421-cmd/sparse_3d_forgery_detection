@@ -200,3 +200,7 @@ COMPLETE；见[报告](rgb_partition_anakin_dev_v1.md)。
 ## 2026-12-21 LFE全帧核心模块消融
 
 **实现与预检完成，正式未启动**。FULL实际训练f147f2a，两初值初始前向/一步参数/末轮样本回放误差0，1324帧指标复算0。区域NO_READ/NO_AUX/DENSE_ONLY及FREE_STEM/SINGLE_SCALE/NO_WINDOW共六条件的双初值GPU普通/尾批、恢复与两批CPU报告均通过，七项CPU测试通过。FREE修正为GPU有效核初值，误差0；累计56次可丢弃更新，正式0。默认region，backbone独立；每批六条轨迹，每条12125更新。建议region16–19小时、backbone15.5–18.5小时。详见[交付与命令](lfe_component_ablation_v1.md)、ADR-0080。
+
+## 2026-12-24 LFE与普通RGB卷积定位对照
+
+**实现/预检完成，正式未启动**。历史FULL f147f2a及FREE 038347c只读复用；新增RGB_CNN/RGB_STEM各17/29，原19394帧×5轮、12125更新。CPU4测试与最终20次GPU可丢弃更新通过（含先前短测共40次）；正常/尾批、恢复下一步一致，训练样本计分报告通过。热步约.49/.74秒，峰值allocated11.93/14.90GiB；四条预计9.5–12小时。详见[交付与命令](lfe_rgb_cnn_control_v1.md)、ADR-0081。不启动长训练，不将短测登记为定位成绩。

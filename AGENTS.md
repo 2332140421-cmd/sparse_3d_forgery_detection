@@ -377,3 +377,7 @@ ADR-0079 authorizes only BASE_A_FULL, original XYDepth/frozen R0, paired17/29 in
 ## LFE full-frame component ablations
 
 ADR-0080 authorizes exactly NO_READ/NO_AUX/DENSE_ONLY and FREE_STEM/SINGLE_SCALE/NO_WINDOW, paired17/29 from archived full-frame initialization. Reuse FULL independently; preserve19394 frames/epoch, five epochs12125 updates96970 presentations, original FP32/determinism/loss/AdamW. Protect disabled paths from optimizer/decay/clip coupling; no fusion, DINO, geometry, MSFCL or protected data. Two independent stages; Codex preflights only, user launches formal training.
+
+## LFE ordinary RGB controls
+
+ADR-0081 authorizes only RGB_CNN/RGB_STEM paired17/29, archived full-frame five-epoch plans and initial shared tensors. FULL/FREE_STEM are read-only references. CNN deletes windows/region modules and crops zero pixel channels; STEM changes only free-kernel initialization. Preserve original FP32/loss/AdamW/splits, no protected access or automatic long training. Codex preflights; user launches.
